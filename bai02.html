@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Đoán Số</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* CSS riêng cho Game và Confetti */
+        #game-container {
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            background-color: white;
+        }
+
+        #game-container h2 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        #guess-input {
+            padding: 10px;
+            font-size: 1.2em;
+            width: 100px;
+            text-align: center;
+            border: 2px solid var(--primary-color);
+            border-radius: 5px;
+            margin-right: 10px;
+        }
+
+        #guess-button {
+            padding: 10px 20px;
+            font-size: 1.1em;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        #guess-button:hover {
+            background-color: #0056b3;
+        }
+
+        #message {
+            margin-top: 20px;
+            font-size: 1.2em;
+            font-weight: 600;
+        }
+
+        #restart-button {
+            margin-top: 15px;
+            padding: 10px 20px;
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            display: none; /* Ẩn ban đầu */
+        }
+        
+        /* CSS cho Confetti Animation */
+        .confetti-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 9999;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #f00; /* Màu sắc sẽ ngẫu nhiên */
+            opacity: 0;
+            animation: fall 3s linear forwards;
+        }
+
+        @keyframes fall {
+            0% {
+                opacity: 1;
+                transform: translateY(-10vh) rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(100vh) rotate(720deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Trang Chủ</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Trang Chủ</a></li>
+                <li><a href="bai01.html">Bài tập 01</a></li>
+                <li><a href="bai02.html">Bài tập 02</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="game-container">
+            <h2>Game Đoán Số Bí Ẩn</h2>
+            <p>Tôi đang nghĩ về một số trong khoảng 50 đến 150. Bạn có thể đoán được không?</p>
+            <p>Số lần thử: <span id="attempts">0</span></p>
+
+            <input type="number" id="guess-input" min="50" max="150" placeholder="Số đoán">
+            <button id="guess-button">Đoán</button>
+
+            <p id="message"></p>
+            <button id="restart-button">Chơi Lại</button>
+        </section>
+    </main>
+    
+    <div class="confetti-container" id="confetti-container"></div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
